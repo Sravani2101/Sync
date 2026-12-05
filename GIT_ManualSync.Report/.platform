@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GIT_ManualSync"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "62946afc-9ac2-4282-aa1d-3fc8c15d5b92"
+  }
+}
