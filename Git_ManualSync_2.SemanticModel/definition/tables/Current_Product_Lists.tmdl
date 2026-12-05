@@ -1,0 +1,31 @@
+table Current_Product_Lists
+	lineageTag: bec05af8-7200-4748-bbed-c2e7ab2554b1
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 400291b7-3757-43d8-9490-06f75c3de9e1
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 1f02e15b-a35a-4f53-9556-6b170cefcbd1
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Current_Product_Lists = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("https://services.odata.org/V4/northwind/northwind.svc/", null, [Implementation="2.0"]),
+				    Current_Product_Lists_table = Source{[Name="Current_Product_Lists",Signature="table"]}[Data]
+				in
+				    Current_Product_Lists_table
+
+	annotation PBI_ResultType = Table
+
