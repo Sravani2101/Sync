@@ -1,0 +1,4 @@
+relationship AutoDetected_b6de9eaf-a94f-456f-954a-106f538394a6
+	fromColumn: Alphabetical_list_of_products.CategoryID
+	toColumn: Categories.CategoryID
+

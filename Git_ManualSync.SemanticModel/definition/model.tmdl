@@ -1,0 +1,20 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Alphabetical_list_of_products","Categories"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Alphabetical_list_of_products
+ref table Categories
+
+ref cultureInfo en-IN
+

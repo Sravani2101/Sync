@@ -1,0 +1,111 @@
+table Alphabetical_list_of_products
+	lineageTag: 63fa9f90-df6c-4bd7-ba8c-c4ca98e6b79c
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: b06c2987-273f-4a2c-a7ee-93bbcce2caa0
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 9a2641f8-4903-48be-bc6c-d679e363a763
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6da5e731-b2aa-493e-bd8d-52490da114ca
+		summarizeBy: count
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryID
+		dataType: int64
+		formatString: 0
+		lineageTag: a8a3ee23-ecea-460c-aec1-c1f3ab8586c6
+		summarizeBy: none
+		sourceColumn: CategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityPerUnit
+		dataType: string
+		lineageTag: 3324a57e-e598-4053-9940-9012d46af723
+		summarizeBy: none
+		sourceColumn: QuantityPerUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: cc1d04c0-ed10-4139-9ca5-c021b17fa6f5
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitsInStock
+		dataType: int64
+		formatString: 0
+		lineageTag: e3a291e5-7406-407d-aadd-55d0680fa2f5
+		summarizeBy: sum
+		sourceColumn: UnitsInStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsOnOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 091a51e6-1b54-4601-981d-09cad6342acd
+		summarizeBy: sum
+		sourceColumn: UnitsOnOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 441c213c-8c1a-4d83-a05e-8868f7f2839c
+		summarizeBy: sum
+		sourceColumn: ReorderLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discontinued
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1b8a00ad-e6a4-4393-a43a-e909ce20bac9
+		summarizeBy: none
+		sourceColumn: Discontinued
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		lineageTag: a2d5d324-fb19-4868-a54a-a9809fda0982
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Alphabetical_list_of_products = m
+		mode: import
+		source =
+				let
+				    Source = OData.Feed("https://services.odata.org/V4/northwind/northwind.svc/", null, [Implementation="2.0"]),
+				    Alphabetical_list_of_products_table = Source{[Name="Alphabetical_list_of_products",Signature="table"]}[Data]
+				in
+				    Alphabetical_list_of_products_table
+
+	annotation PBI_ResultType = Table
+
